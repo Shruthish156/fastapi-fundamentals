@@ -47,8 +47,57 @@ def create_data(name:str,branch:str):
 """
 it show full old and newly added data bcz we not use path parameters in  end point   
 """
+#patch (update)
+@app.patch("/student/{name}")
+def update_student(name:str,new_name:str,branch:str):
+    for student in students:
+        if student["name"]==name:                   #it check the name if it true then update it 
+            student["name"]=new_name    
+            return student                          #it return the sigle student deatils       
+    return {
+        "msg":"students not found"
+    }
+    
+@app.patch("/student")
+def update_student(name:str,new_name,branch:str):
+    for student in students:
+        if student["name"]==name:                   #it check the name if it true then update it 
+            student["name"]=new_name    
+            return students
+            
+    return {
+        "msg":"students not found"
+    }
 
-       
-        
+#put (replace the data)
+@app.put("/students/{name}/{branch}")
+def replace_students(name:str,replace_name:str,replace_branch:str,branch:str):
+    for student in students:
+        if student["name"]==name:
+            student["name"]=replace_name
+            student["branch"]=replace_branch
+            return {
+                "msg":"replaced successfully",
+                "name":replace_name,
+                "branch":replace_branch
+            }
+    return {
+        "msg":"not foundn"
+    }
+
+#delete (delete the existing code)
+@app.delete("/students/{name}")
+def delete_data(name:str,branch:str):
+    for student in students:
+        if student["name"]==name:
+            students.remove(student)
+            return {
+                "msg":"we removed successfully",
+                "student":student           
+            }
+    return {
+        "msg":"name not matched"
+    }
+
 
 
